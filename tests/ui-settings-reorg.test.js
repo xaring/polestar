@@ -82,6 +82,7 @@ const HOMES = {
 	'qol.instantQuestText': ['qualityoflife', 'Game'],
 	'qol.hideErrors': ['qualityoflife', 'Game'],
 	'qol.hideQuestTracker': ['qualityoflife', 'Game'],
+	'qol.questTurnInLocations': ['qualityoflife', 'Quests'],
 	'nav.alerts': ['alerts', 'Transport alert'],
 	'nav.alertBanner': ['alerts', 'Transport alert'],
 	'rares.alerts': ['discovery', 'Rares'],

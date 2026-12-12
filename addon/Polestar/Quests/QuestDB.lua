@@ -27,6 +27,7 @@ ns.RegisterDefaults("qol", {
 	lowLevelQuests = false, -- include grey (trivial) quests among available ones
 	questLevelWindow = 5, -- available quests up to this many levels above yours (10: any)
 	questTooltips = true, -- quest lines on unit, item and object tooltips
+	questTurnInLocations = true, -- the quest's zone on items that start it
 	questDropChance = false, -- ... with how often a mob or object gives the quest item, on its tooltip
 	questTooltipsReplace = false, -- ... in place of the client's own rows for the same quests
 	questTooltipsNpc = false, -- ... and on an NPC, the quests it gives now and the ready ones it takes

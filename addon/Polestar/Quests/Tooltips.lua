@@ -115,6 +115,7 @@ local function addStartLines(tt, itemID)
 	local list = Q.StartedBy(itemID)
 	if not list then return 0 end
 	local qc = Q.Color("quest")
+	local dim = Q.Color("textDim")
 	local added = 0
 	for i = 1, #list do
 		local q = list[i]
@@ -122,6 +123,15 @@ local function addStartLines(tt, itemID)
 			local name, nc = Q.TooltipQuestName(q)
 			addLine(tt, L["Starts a quest"] .. ":", name, qc, nc)
 			added = added + 1
+		end
+		if ns.Get("qol.questTurnInLocations") then
+			local quest = Q.GetQuest(q)
+			local zone = quest and quest.zone
+			local place = zone and ns.Compat.GetAreaName and ns.Compat.GetAreaName(zone)
+			if type(place) == "string" and place ~= "" then
+				addLine(tt, L["Turn in at"] .. ":", place, dim, dim)
+				added = added + 1
+			end
 		end
 	end
 	return added

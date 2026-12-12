@@ -276,6 +276,11 @@ register(QOL, L["Quests"], L["Rewards, buttons and tracker"], {
 	Ref("toggle", "qol.rewardAutoPick"), Ref("toggle", "qol.rewardEquip"), Ref("toggle", "qol.itemButton"),
 	Ref("toggle", "qol.questLoot", { child = true }), Ref("toggle", "qol.stepInteract"), Ref("toggle", "qol.instanceTrack"),
 })
+register(QOL, L["Quests"], L["Quest tooltips"], {
+	{ kind = "toggle", key = "qol.questTurnInLocations", label = L["Show quest hand-in locations on starter items"],
+		help = L["Shows the quest's recorded zone on an item that starts it, when that location is known."],
+		search = "quest turn-in, hand-in, location, zone, writ, starter item" },
+})
 
 -- Tooltips: a reference to every setting that adds a line to a game tooltip,
 -- by what the tooltip is of, each with the link to its home (`essentials`,

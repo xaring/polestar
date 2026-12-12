@@ -29,6 +29,10 @@ test('quest tooltips name the quest with its level, difficulty colour and state'
 		for i = 1, 20 do fields[i] = "" end
 		fields[1], fields[2], fields[19] = "'Mail Run", "12", "902"
 		Q.AddChunk("quests", 9001, 9001, string.char(10) .. "9001" .. string.char(9) .. table.concat(fields, ";") .. string.char(10))
+		local writ = {}
+		for i = 1, 20 do writ[i] = "" end
+		writ[1], writ[2], writ[9], writ[13] = "'Craftsman's Writ: Flash Bomb", "12", "264086", "16941"
+		Q.AddChunk("quests", 9002, 9002, string.char(10) .. "9002" .. string.char(9) .. table.concat(writ, ";") .. string.char(10))
 		Q.SetMeta({})
 		-- The item index is built over the next frames (Q.ITEM_SLICE quests each).
 		Q.ItemQuests(0)
@@ -44,6 +48,7 @@ test('quest tooltips name the quest with its level, difficulty colour and state'
 			IsOnQuest = function(id) return s.log[id] == true end,
 			IsQuestCompleted = function(id) return s.done[id] == true end,
 			IsQuestReadyForTurnIn = function(id) return s.ready[id] == true end,
+			GetAreaName = function(id) return id == 16941 and "Riverglades" or nil end,
 		}
 		Polestar.QoL = { Client = { CLASS_QUEST = 12, ItemClass = function() return 12 end }, Kept = function() return nil end }
 		local lines
@@ -61,6 +66,10 @@ test('quest tooltips name the quest with its level, difficulty colour and state'
 		end
 		Polestar.Set("qol.questTooltips", true)
 		Q.RedrawBagMarks()
+		Polestar.Set("qol.questTurnInLocations", false)
+		emit(hover(264086))
+		Polestar.Set("qol.questTurnInLocations", true)
+		emit(hover(264086))
 		emit(#hover(902))
 		s.log[9001] = true
 		emit(hover(902))
@@ -88,6 +97,9 @@ test('quest tooltips name the quest with its level, difficulty colour and state'
 		emit(refreshed)
 	` }).emitted;
 	assert.deepEqual(out, [
+		[['Starts a quest:', false, 0, 0, 0], ["  [12] Craftsman's Writ: Flash Bomb", false, 1, 0.82, 0]],
+		[['Starts a quest:', false, 0, 0, 0], ["  [12] Craftsman's Writ: Flash Bomb", false, 1, 0.82, 0],
+			['Turn in at:', false, 0, 0, 0], ['  Riverglades', false, 0, 0, 0]],
 		0,
 		[['[12] Mail Run:', false, 1, 0.82, 0], ['  In your quest log', false, 0, 0, 0]],
 		[['[12] Mail Run:', false, 1, 0.82, 0], ['  Turn in', false, 0, 0, 0]],
@@ -97,7 +109,7 @@ test('quest tooltips name the quest with its level, difficulty colour and state'
 			['[2] Wolves Across the Border:', false, 0.5, 0.5, 0.5],
 			['  Done', false, 0, 0, 0],
 		],
-		[['[12] Mail Run:', false, 1, 0.82, 0], ['  Kill Kobold Vermin 3/10', false, 0, 0, 0]],
+		[['[12] Mail Run:a', false, 1, 0.82, 0], ['  Kill Kobold Vermin 3/10', false, 0, 0, 0]],
 		[902],
 	]);
 });
